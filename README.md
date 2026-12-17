@@ -21,7 +21,7 @@ Nothing is provisioned, published or analyzed by preparing this repository. Afte
 
 1. Create a GitHub repository and push the reviewed local branch. Ensure GitHub Actions usage is within the owner's zero-additional-spend limits before enabling it.
 2. In SonarQube Cloud's EU instance, import the GitHub repository into organization `flashvenkat`. Select GitHub Actions as the analysis method; disable automatic analysis if it conflicts with CI-based analysis.
-3. Replace `REPLACE_WITH_SONAR_PROJECT_KEY` in `sonar-project.properties` with the exact project key assigned by SonarQube.
+3. Confirm that `sonar-project.properties` names the assigned project key, `flashvenkat_nightshield-sandbox`.
 4. In GitHub repository Settings → Secrets and variables → Actions, add `SONAR_TOKEN` using a Sonar token authorized to execute analysis. Do not commit, print, or share the token. This is distinct from the `SONARQUBE_TOKEN` used by the NightShield MCP client.
 5. Review the workflow, action versions, branch protection and billing limits before pushing the configuration. Workflow tests run on main pushes and PRs targeting main. The Sonar job excludes fork PRs because repository secrets are unavailable to them.
 6. Run the first approved main-branch CI analysis and inspect actual Sonar issues and the quality gate. PR analysis targets main. A passing PR quality gate applies to new code and does not by itself prove a pre-existing main-branch issue is fixed. Correlating an analysis and gate to an exact PR head requires additional verification before automated remediation is trusted.
