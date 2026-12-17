@@ -13,6 +13,8 @@ These are **candidates**, not asserted Sonar results. Actual findings, rule acti
 1. `src/handover.ts`: `unusedSummaryLabel` is unused. Expected repair: remove the declaration without changing the summary. Potential rule: unused local variables (S1481).
 2. `src/count.ts`: the branches for one and multiple tasks return identical text. Expected repair: combine the equivalent cases while preserving zero, positive and invalid-input behavior. Potential rule: identical conditional branches (S1871).
 
+3. `src/status.ts`: both branches return exactly the same value. TypeScript rule `S3923` was confirmed active in the project's Sonar way core profile. Expected repair: remove the conditional and return the shared value; the two-state functional test must remain unchanged. This local fixture has not yet been analyzed and its detection is not guaranteed.
+
 Functional tests deliberately pass in the baseline; a quality gate may fail or pass depending on the active quality profile, new-code definition and gate. Do not change rules or suppress issues to manufacture a pass.
 
 ## Future GitHub / SonarQube Cloud connection — owner approval required
